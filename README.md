@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Northstar Workspace
 
-## Getting Started
+A polished, responsive starter project featuring sign-up, sign-in, a protected dashboard experience, and Playwright end-to-end tests.
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The home page takes you to sign in; new users can create an account from there.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## End-to-end tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Install the Playwright browser once, then run the test suite:
 
-## Learn More
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
 
-To learn more about Next.js, take a look at the following resources:
+The Playwright configuration starts the development server automatically. Tests cover account creation, password confirmation, duplicate email handling, sign-in, sign-out, and dashboard access without a session.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Demo authentication note
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is a front-end learning demo. Accounts and the current session are stored in the browser's local storage, and demo passwords are not protected. Do not use this authentication flow or real credentials in production. A production app should authenticate on the server and use a trusted identity provider or securely managed sessions.
